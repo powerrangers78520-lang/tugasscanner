@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ScanDok Pro — Smart Document Scanner</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #f4f6fb;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-stage: #0f172a;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: rgba(15, 23, 42, 0.08);
+            --border-strong: rgba(15, 23, 42, 0.14);
+            --accent: #4f46e5;
+            --accent-hover: #4338ca;
+            --accent-soft: #eef2ff;
+            --success: #059669;
+            --success-hover: #047857;
+            --success-soft: #ecfdf5;
+            --radius-xl: 20px;
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: var(--bg-page);
+            background-image:
+                radial-gradient(at 10% 0%, rgba(79, 70, 229, 0.08) 0px, transparent 45%),
+                radial-gradient(at 90% 5%, rgba(14, 165, 233, 0.07) 0px, transparent 40%);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            height: 66px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: -0.03em;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 1rem;
+            box-shadow: 0 6px 14px -3px rgba(79, 70, 229, 0.45);
+        }
+
+        .brand-pro {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .nav-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+
+        /* Main Layout */
+        .studio-container {
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 28px 20px 56px;
+            flex: 1;
+        }
+
+        /* Compact Editorial Header */
+        .studio-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .studio-header h1 {
+            font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            margin: 0 0 6px;
+            line-height: 1.15;
+        }
+
+        .studio-header h1 span {
+            background: linear-gradient(120deg, #4f46e5, #0ea5e9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .studio-header p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            max-width: 600px;
+        }
+
+        .feature-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .feature-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .feature-chip i { color: var(--accent); }
+
+        /* Cards & Panels */
+        .studio-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            padding: 22px;
+        }
+
+        .section-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .card-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-title-row h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.01em;
+        }
+
+        /* Upload Dropzone */
+        .dropzone {
+            position: relative;
+            min-height: 360px;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(180deg, #fafbff 0%, #f4f7fe 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 32px 24px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        }
+
+        .dropzone:hover,
+        .dropzone.dragover {
+            border-color: var(--accent);
+            background: linear-gradient(180deg, #f3f5ff 0%, #e9eeff 100%);
+        }
+
+        .dropzone.dragover { transform: scale(0.995); }
+
+        .dropzone-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            color: var(--accent);
+            display: grid;
+            place-items: center;
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+        }
+
+        .dropzone h3 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin: 0 0 6px;
+        }
+
+        .dropzone p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin: 0 0 20px;
+        }
+
+        .dropzone-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .dropzone-meta {
+            margin-top: 16px;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        /* Buttons */
+        .btn-accent {
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 11px 20px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.55);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+        }
+
+        .btn-accent:hover:not(:disabled) {
+            color: #fff;
+            transform: translateY(-1px);
+            filter: brightness(1.04);
+            box-shadow: 0 12px 22px -6px rgba(79, 70, 229, 0.6);
+        }
+
+        .btn-accent:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-soft {
+            background: var(--bg-surface);
+            color: var(--text-main);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 10px 16px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn-soft:hover:not(:disabled) {
+            background: var(--bg-subtle);
+            border-color: #94a3b8;
+            color: var(--text-main);
+        }
+
+        /* Dark Workspace Stage (Corner Editor & Camera) */
+        .stage-shell {
+            background: var(--bg-stage);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stage-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+        }
+
+        .file-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #f8fafc;
+            max-width: 240px;
+        }
+
+        .file-badge span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .segmented-control {
+            display: inline-flex;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 9px;
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .segmented-btn {
+            border: 0;
+            background: transparent;
+            color: #94a3b8;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .segmented-btn.active {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.45);
+        }
+
+        .segmented-control-light {
+            background: var(--bg-subtle);
+            border-color: var(--border-color);
+        }
+
+        .segmented-control-light .segmented-btn {
+            color: var(--text-secondary);
+        }
+
+        .segmented-control-light .segmented-btn.active {
+            color: #ffffff;
+        }
+
+        .stage-btn-ghost {
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .stage-btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+        .stage-canvas-wrap {
+            position: relative;
+            padding: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                radial-gradient(circle at center, rgba(99, 102, 241, 0.08), transparent 70%),
+                #0b1120;
+        }
+
+        #cornerCanvas {
+            display: block;
+            max-width: 100%;
+            max-height: 480px;
+            width: auto;
+            height: auto;
+            border-radius: 8px;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        /* Magnifier Loupe */
+        #zoomLoupe {
+            position: absolute;
+            top: 22px;
+            right: 22px;
+            width: 116px;
+            height: 116px;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+            pointer-events: none;
+            background: #0f172a;
+            z-index: 10;
+        }
+
+        .stage-footer {
+            padding: 10px 14px;
+            font-size: 0.77rem;
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Camera Stage */
+        .camera-view-wrap {
+            position: relative;
+            background: #020617;
+            display: flex;
+            justify-content: center;
+        }
+
+        .camera-preview {
+            width: 100%;
+            max-height: 440px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .camera-guide {
+            position: absolute;
+            inset: 12% 10%;
+            border: 1.5px dashed rgba(255, 255, 255, 0.45);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .camera-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        /* Filter Control Dock */
+        .dock-sticky {
+            position: sticky;
+            top: 88px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .filter-option {
+            position: relative;
+            text-align: left;
+            padding: 13px;
+            border-radius: var(--radius-lg);
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-surface);
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .filter-option:hover {
+            border-color: #a5b4fc;
+            background: #fafbff;
+        }
+
+        .filter-option.active {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+        }
+
+        .filter-swatch {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+
+        .swatch-bw { background: linear-gradient(135deg, #0f172a 50%, #ffffff 50%); color: #64748b; }
+        .swatch-enhance { background: linear-gradient(135deg, #4f46e5, #06b6d4); color: #fff; }
+        .swatch-gray { background: linear-gradient(135deg, #475569, #cbd5e1); color: #fff; }
+        .swatch-color { background: linear-gradient(135deg, #f59e0b, #ec4899); color: #fff; }
+
+        .filter-option strong {
+            display: block;
+            font-size: 0.87rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .filter-option small {
+            display: block;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+            line-height: 1.4;
+        }
+
+        .filter-check {
+            position: absolute;
+            top: 11px;
+            right: 11px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.62rem;
+            display: none;
+            place-items: center;
+        }
+
+        .filter-option.active .filter-check { display: grid; }
+
+        .tip-banner {
+            margin-top: 16px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        /* Result Showcase & Comparison Slider */
+        .compare-box {
+            position: relative;
+            width: 100%;
+            height: 440px;
+            background: #0b1120;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            user-select: none;
+            border: 1px solid var(--border-color);
+        }
+
+        .compare-box img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 14px;
+            pointer-events: none;
+        }
+
+        .compare-after-layer {
+            position: absolute;
+            inset: 0;
+            clip-path: inset(0 0 0 50%);
+        }
+
+        .compare-divider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: #fff;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+            pointer-events: none;
+        }
+
+        .compare-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--accent);
+            display: grid;
+            place-items: center;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            cursor: ew-resize;
+            touch-action: none;
+        }
+
+        .compare-tag {
+            position: absolute;
+            top: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: rgba(15, 23, 42, 0.78);
+            color: #fff;
+            backdrop-filter: blur(6px);
+            pointer-events: none;
+        }
+
+        .tag-before { left: 12px; }
+        .tag-after { right: 12px; background: rgba(79, 70, 229, 0.9); }
+
+        .side-preview-card {
+            background: #0b1120;
+            border-radius: var(--radius-lg);
+            padding: 12px;
+            height: 440px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .side-preview-card img {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            object-fit: contain;
+            cursor: zoom-in;
+        }
+
+        .export-panel {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .btn-download-png {
+            background: var(--success);
+            color: #fff;
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.15s ease;
+        }
+
+        .btn-download-png:hover { background: var(--success-hover); color: #fff; }
+
+        .btn-download-pdf {
+            background: var(--bg-surface);
+            color: var(--text-main);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.15s ease;
+        }
+
+        .btn-download-pdf:hover { background: #eef2ff; border-color: #a5b4fc; color: var(--accent); }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(2, 6, 23, 0.88);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .lightbox img {
+            max-width: 95vw;
+            max-height: 90vh;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+        }
+
+        /* Compact How-To Strip */
+        .workflow-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .workflow-item {
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 16px 18px;
+            display: flex;
+            gap: 13px;
+            align-items: flex-start;
+        }
+
+        .workflow-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 800;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .workflow-item strong { display: block; font-size: 0.86rem; margin-bottom: 2px; }
+        .workflow-item span { font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; display: block; }
+
+        footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        @media (max-width: 991px) {
+            .dock-sticky { position: static; }
+            .workflow-strip { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 575px) {
+            .studio-container { padding: 18px 12px 40px; }
+            .studio-card { padding: 16px; border-radius: 16px; }
+            .dropzone { min-height: 280px; padding: 22px 16px; }
+            .compare-box, .side-preview-card { height: 320px; }
+            #zoomLoupe { width: 88px; height: 88px; top: 14px; right: 14px; }
+        }
+    </style>
+</head>
+
+<body>
+<header class="topbar">
+    <div class="container-fluid px-3 px-lg-5 d-flex justify-content-between align-items-center" style="max-width:1320px;">
+        <a class="brand" href="{{ url_for('index') }}">
+            <span class="brand-mark"><i class="fa-solid fa-crop-simple"></i></span>
+            <span>ScanDok</span>
+            <span class="brand-pro">Pro</span>
+        </a>
+        <div class="nav-pill">
+            <span class="nav-dot"></span>
+            <span class="d-none d-sm-inline">OpenCV Vision Engine</span>
+            <span class="d-sm-none">Siap</span>
+        </div>
+    </div>
+</header>
+
+<main class="studio-container">
+    <section class="studio-header">
+        <div>
+            <h1>Pindai dokumen jadi <span>tajam &amp; siap cetak</span></h1>
+            <p>Deteksi tepi otomatis, koreksi perspektif presisi dengan kaca pembesar, dan penghapusan bayangan kertas secara instan.</p>
+        </div>
+        <div class="feature-chips">
+            <span class="feature-chip"><i class="fa-solid fa-wand-magic-sparkles"></i>Auto Crop</span>
+            <span class="feature-chip"><i class="fa-solid fa-sun"></i>Bebas Bayangan</span>
+            <span class="feature-chip"><i class="fa-solid fa-file-pdf"></i>Ekspor PNG &amp; PDF</span>
+        </div>
+    </section>
+
+    {% if error %}
+    <div class="alert alert-danger d-flex align-items-center gap-2 rounded-3 shadow-sm mb-4">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span>{{ error }}</span>
+    </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" id="scanForm">
+        <input type="hidden" name="crop_mode" id="cropModeInput" value="auto">
+        <input type="hidden" name="corners" id="corners" value="">
+        <input type="hidden" name="method" id="method" value="{{ selected_method or 'bw' }}">
+        <input type="file" name="document" id="document" class="d-none" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+
+        <div class="row g-4 align-items-start">
+            <!-- KOLOM KIRI: AREA DOKUMEN / KAMERA / EDITOR -->
+            <div class="col-lg-7">
+                <div class="studio-card">
+                    <div class="card-title-row">
+                        <div>
+                            <div class="section-label">Langkah 1</div>
+                            <h2>Sumber Dokumen</h2>
+                        </div>
+                        <button type="button" class="btn-soft py-1 px-3 d-none" id="replaceFileBtn" style="font-size:0.78rem;">
+                            <i class="fa-solid fa-arrow-up-from-bracket"></i>Ganti Foto
+                        </button>
+                    </div>
+
+                    <!-- Dropzone Awal -->
+                    <div class="dropzone" id="dropZone">
+                        <div class="dropzone-icon"><i class="fa-regular fa-file-image"></i></div>
+                        <h3>Seret &amp; lepas foto dokumen</h3>
+                        <p>Atau pilih foto dari galeri / ambil langsung dengan kamera perangkat.</p>
+                        <div class="dropzone-actions">
+                            <button type="button" class="btn-accent" id="chooseFile">
+                                <i class="fa-regular fa-folder-open"></i>Pilih Foto
+                            </button>
+                            <button type="button" class="btn-soft" id="openCamera">
+                                <i class="fa-solid fa-camera"></i>Buka Kamera
+                            </button>
+                        </div>
+                        <div class="dropzone-meta" id="fileInfo">Mendukung JPG, JPEG, PNG · Maksimal 10 MB</div>
+                    </div>
+
+                    <!-- Panel Kamera -->
+                    <div id="cameraPanel" class="stage-shell d-none">
+                        <div class="stage-toolbar">
+                            <span class="file-badge"><i class="fa-solid fa-video text-info"></i><span>Kamera Langsung</span></span>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="stage-btn-ghost" id="switchCamera"><i class="fa-solid fa-camera-rotate me-1"></i>Balik</button>
+                                <button type="button" class="stage-btn-ghost" id="stopCamera"><i class="fa-solid fa-xmark me-1"></i>Tutup</button>
+                            </div>
+                        </div>
+                        <div class="camera-view-wrap">
+                            <video id="cameraVideo" class="camera-preview" autoplay playsinline muted></video>
+                            <div class="camera-guide"></div>
+                        </div>
+                        <div class="camera-controls">
+                            <span class="small" style="color:#94a3b8;">Posisikan kertas di dalam bingkai</span>
+                            <button type="button" class="btn-accent py-2 px-4" id="capturePhoto">
+                                <i class="fa-solid fa-circle-dot"></i>Ambil Foto
+                            </button>
+                        </div>
+                        <canvas id="captureCanvas" class="d-none"></canvas>
+                    </div>
+
+                    <!-- Panel Editor Sudut -->
+                    <div id="cornerEditor" class="stage-shell d-none">
+                        <div class="stage-toolbar">
+                            <span class="file-badge">
+                                <i class="fa-regular fa-image text-primary"></i>
+                                <span id="loadedFileName">dokumen.jpg</span>
+                            </span>
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <div class="segmented-control" role="group" aria-label="Mode Crop">
+                                    <button type="button" class="segmented-btn active" id="autoCorners">Auto Crop</button>
+                                    <button type="button" class="segmented-btn" id="manualCornersBtn">Manual</button>
+                                </div>
+                                <button type="button" class="stage-btn-ghost" id="resetCorners" title="Kembalikan posisi sudut">
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="stage-canvas-wrap">
+                            <canvas id="cornerCanvas"></canvas>
+                            <canvas id="zoomLoupe" width="116" height="116" class="d-none"></canvas>
+                        </div>
+                        <div class="stage-footer">
+                            <i class="fa-solid fa-circle-info text-info"></i>
+                            <span id="cornerStatus">Mode Auto Crop aktif: tepi dokumen akan dideteksi otomatis.</span>
+                        </div>
+                    </div>
+
+                    <div id="clientError" class="alert alert-danger mt-3 mb-0 d-none rounded-3 small"></div>
+                </div>
+            </div>
+
+            <!-- KOLOM KANAN: FILTER & TOMBOL PROSES -->
+            <div class="col-lg-5">
+                <div class="studio-card dock-sticky">
+                    <div class="section-label">Langkah 2</div>
+                    <div class="card-title-row">
+                        <h2>Gaya Hasil Scan</h2>
+                    </div>
+
+                    <div class="filter-grid">
+                        <button type="button" class="filter-option" data-method="bw">
+                            <span class="filter-check"><i class="fa-solid fa-check"></i></span>
+                            <span class="filter-swatch swatch-bw"><i class="fa-solid fa-font"></i></span>
+                            <strong>Hitam Putih</strong>
+                            <small>Kertas putih bersih &amp; teks tajam bebas bayangan.</small>
+                        </button>
+
+                        <button type="button" class="filter-option" data-method="enhance">
+                            <span class="filter-check"><i class="fa-solid fa-check"></i></span>
+                            <span class="filter-swatch swatch-enhance"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                            <strong>Magic Color</strong>
+                            <small>Kertas cerah dengan stempel &amp; tinta tetap berwarna.</small>
+                        </button>
+
+                        <button type="button" class="filter-option" data-method="grayscale">
+                            <span class="filter-check"><i class="fa-solid fa-check"></i></span>
+                            <span class="filter-swatch swatch-gray"><i class="fa-solid fa-circle-half-stroke"></i></span>
+                            <strong>Grayscale</strong>
+                            <small>Abu-abu halus untuk dokumen bergambar.</small>
+                        </button>
+
+                        <button type="button" class="filter-option" data-method="color">
+                            <span class="filter-check"><i class="fa-solid fa-check"></i></span>
+                            <span class="filter-swatch swatch-color"><i class="fa-regular fa-image"></i></span>
+                            <strong>Warna Asli</strong>
+                            <small>Tanpa filter warna, hanya rapikan perspektif.</small>
+                        </button>
+                    </div>
+
+                    <button type="submit" class="btn-accent w-100 mt-4 py-3" id="processButton">
+                        <i class="fa-solid fa-bolt"></i>Proses Dokumen Sekarang
+                    </button>
+
+                    <div class="tip-banner">
+                        <i class="fa-regular fa-lightbulb text-warning mt-1"></i>
+                        <span>Untuk hasil terbaik, foto dokumen di atas meja dengan warna kontras dan hindari lipatan tajam.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    {% if original_image and processed_image %}
+    <section class="studio-card mt-4" id="resultPanel">
+        <div class="card-title-row flex-wrap">
+            <div>
+                <div class="section-label" style="color:var(--success);">Selesai Diproses</div>
+                <h2>Hasil Pemindaian</h2>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <div class="segmented-control segmented-control-light">
+                    <button type="button" class="segmented-btn active" id="viewSideBtn">Berdampingan</button>
+                    <button type="button" class="segmented-btn" id="viewSliderBtn">Slider Banding</button>
+                </div>
+            </div>
+        </div>
+
+        {% if status_message %}
+        <div class="alert alert-light border d-flex align-items-center gap-2 small rounded-3 mb-3">
+            <i class="fa-solid fa-circle-check text-success"></i>
+            <span>{{ status_message }}</span>
+        </div>
+        {% endif %}
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <!-- Mode Berdampingan -->
+                <div class="row g-3" id="sideBySideBox">
+                    <div class="col-md-6">
+                        <div class="side-preview-card">
+                            <span class="small fw-semibold text-light mb-2">Foto Asli</span>
+                            <img src="{{ original_image }}" class="zoomable-img" alt="Foto dokumen asli">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="side-preview-card">
+                            <span class="small fw-semibold text-info mb-2">Hasil Scan (Klik untuk perbesar)</span>
+                            <img src="{{ processed_image }}" class="zoomable-img" alt="Hasil scan dokumen">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mode Slider Perbandingan -->
+                <div class="compare-box d-none" id="compareBox">
+                    <img src="{{ original_image }}" alt="Foto dokumen asli">
+                    <div class="compare-after-layer" id="compareAfterLayer">
+                        <img src="{{ processed_image }}" alt="Hasil scan dokumen">
+                    </div>
+                    <div class="compare-divider" id="compareDivider">
+                        <div class="compare-handle" id="compareHandle"><i class="fa-solid fa-arrows-left-right"></i></div>
+                    </div>
+                    <span class="compare-tag tag-before">Asli</span>
+                    <span class="compare-tag tag-after">Hasil Scan</span>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="export-panel">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="badge rounded-pill text-bg-success px-3 py-2"><i class="fa-solid fa-check me-1"></i>Siap Unduh</span>
+                    </div>
+                    <h3 class="h5 fw-bold mt-2 mb-1">Ekspor Dokumen</h3>
+                    <p class="small text-muted mb-4">Pilih format gambar resolusi penuh atau dokumen PDF siap cetak.</p>
+
+                    <div class="d-grid gap-2">
+                        {% if download_file %}
+                        <a class="btn-download-png" href="{{ url_for('download', filename=download_file) }}">
+                            <i class="fa-solid fa-download"></i>Unduh PNG
+                        </a>
+                        {% endif %}
+                        {% if pdf_file %}
+                        <a class="btn-download-pdf" href="{{ url_for('download', filename=pdf_file) }}">
+                            <i class="fa-regular fa-file-pdf text-danger"></i>Unduh PDF (Siap Cetak)
+                        </a>
+                        {% endif %}
+                    </div>
+
+                    <hr class="my-4">
+                    <a href="{{ url_for('index') }}" class="btn-soft w-100 mt-auto">
+                        <i class="fa-solid fa-plus"></i>Scan Dokumen Baru
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="workflow-strip">
+        <div class="workflow-item">
+            <span class="workflow-num">1</span>
+            <div>
+                <strong>Unggah atau Foto</strong>
+                <span>Tarik foto ke kanvas atau buka kamera langsung dari browser.</span>
+            </div>
+        </div>
+        <div class="workflow-item">
+            <span class="workflow-num">2</span>
+            <div>
+                <strong>Auto Crop &amp; Presisi</strong>
+                <span>Biarkan sistem mendeteksi tepi, atau geser sudut dengan kaca pembesar.</span>
+            </div>
+        </div>
+        <div class="workflow-item">
+            <span class="workflow-num">3</span>
+            <div>
+                <strong>Unduh PNG / PDF</strong>
+                <span>Simpan dokumen bersih bebas bayangan dengan satu klik.</span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Lightbox Zoom -->
+<div class="lightbox d-none" id="lightbox">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img src="" id="lightboxImg" alt="Pratinjau penuh">
+</div>
+
+<footer>
+    <strong>ScanDok Pro</strong> · Pemindai Dokumen Digital Berbasis Computer Vision
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("scanForm");
+    const input = document.getElementById("document");
+    const chooseFile = document.getElementById("chooseFile");
+    const replaceFileBtn = document.getElementById("replaceFileBtn");
+    const dropZone = document.getElementById("dropZone");
+    const fileInfo = document.getElementById("fileInfo");
+    const loadedFileName = document.getElementById("loadedFileName");
+    const clientError = document.getElementById("clientError");
+
+    const methodInput = document.getElementById("method");
+    const cornersInput = document.getElementById("corners");
+    const cropModeInput = document.getElementById("cropModeInput");
+    const processButton = document.getElementById("processButton");
+
+    const cornerEditor = document.getElementById("cornerEditor");
+    const cornerCanvas = document.getElementById("cornerCanvas");
+    const cornerCtx = cornerCanvas.getContext("2d");
+    const zoomLoupe = document.getElementById("zoomLoupe");
+    const loupeCtx = zoomLoupe.getContext("2d");
+    const resetCorners = document.getElementById("resetCorners");
+    const autoCorners = document.getElementById("autoCorners");
+    const manualCornersBtn = document.getElementById("manualCornersBtn");
+    const cornerStatus = document.getElementById("cornerStatus");
+
+    const cameraPanel = document.getElementById("cameraPanel");
+    const cameraVideo = document.getElementById("cameraVideo");
+    const captureCanvas = document.getElementById("captureCanvas");
+    const openCamera = document.getElementById("openCamera");
+    const stopCamera = document.getElementById("stopCamera");
+    const capturePhoto = document.getElementById("capturePhoto");
+    const switchCamera = document.getElementById("switchCamera");
+
+    const MAX_FILE_SIZE = 10 * 1024 * 1024;
+    const ALLOWED_EXTENSIONS = ["jpg", "jpeg", "png"];
+    const MAX_PREVIEW_SIZE = 1400;
+
+    let originalImage = null;
+    let originalWidth = 0;
+    let originalHeight = 0;
+    let cornerPoints = [];
+    let draggingPoint = -1;
+    let imageObjectUrl = null;
+    let cameraStream = null;
+    let cameraFacingMode = "environment";
+
+    function showError(message) {
+        clientError.textContent = message;
+        clientError.classList.remove("d-none");
+    }
+
+    function hideError() {
+        clientError.classList.add("d-none");
+        clientError.textContent = "";
+    }
+
+    function validateFile(file) {
+        hideError();
+        if (!file) {
+            showError("Silakan pilih foto dokumen.");
+            return false;
+        }
+        const extension = file.name.includes(".")
+            ? file.name.split(".").pop().toLowerCase()
+            : "";
+        const validMime = !file.type || ["image/jpeg", "image/png"].includes(file.type);
+        if (!ALLOWED_EXTENSIONS.includes(extension) || !validMime) {
+            showError("Format file harus JPG, JPEG, atau PNG.");
+            return false;
+        }
+        if (file.size > MAX_FILE_SIZE) {
+            showError("Ukuran file maksimal 10 MB.");
+            return false;
+        }
+        if (file.size === 0) {
+            showError("File yang dipilih kosong.");
+            return false;
+        }
+        fileInfo.textContent = `${file.name} · ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+        return true;
+    }
+
+    function setInputFile(file) {
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        input.files = transfer.files;
+    }
+
+    function setCropMode(mode) {
+        cropModeInput.value = mode;
+        autoCorners.classList.toggle("active", mode === "auto");
+        manualCornersBtn.classList.toggle("active", mode === "manual");
+
+        if (mode === "auto") {
+            cornersInput.value = "";
+            cornerStatus.textContent = "Mode Auto Crop aktif: tepi dokumen dideteksi otomatis saat diproses.";
+        } else {
+            updateOriginalCorners();
+            cornerStatus.textContent = "Mode Manual aktif: geser titik 1–4 tepat ke sudut kertas.";
+        }
+        drawCorners();
+    }
+
+    function loadSelectedFile(file) {
+        if (!validateFile(file)) {
+            input.value = "";
+            return;
+        }
+        stopCameraStream();
+        if (imageObjectUrl) URL.revokeObjectURL(imageObjectUrl);
+        imageObjectUrl = URL.createObjectURL(file);
+
+        const image = new Image();
+        image.onload = () => {
+            originalImage = image;
+            originalWidth = image.naturalWidth;
+            originalHeight = image.naturalHeight;
+            loadedFileName.textContent = `${file.name} (${originalWidth}×${originalHeight})`;
+
+            setupCanvas();
+            initializeCorners();
+
+            dropZone.classList.add("d-none");
+            cornerEditor.classList.remove("d-none");
+            replaceFileBtn.classList.remove("d-none");
+
+            URL.revokeObjectURL(imageObjectUrl);
+            imageObjectUrl = null;
+        };
+        image.onerror = () => {
+            showError("Foto tidak dapat dibaca. Coba gunakan gambar lain.");
+            if (imageObjectUrl) URL.revokeObjectURL(imageObjectUrl);
+            imageObjectUrl = null;
+        };
+        image.src = imageObjectUrl;
+    }
+
+    chooseFile.addEventListener("click", event => {
+        event.stopPropagation();
+        input.click();
+    });
+
+    replaceFileBtn.addEventListener("click", () => input.click());
+
+    dropZone.addEventListener("click", event => {
+        if (!event.target.closest("button")) input.click();
+    });
+
+    input.addEventListener("change", () => {
+        if (input.files.length) loadSelectedFile(input.files[0]);
+    });
+
+    ["dragenter", "dragover"].forEach(name => {
+        dropZone.addEventListener(name, event => {
+            event.preventDefault();
+            event.stopPropagation();
+            dropZone.classList.add("dragover");
+        });
+    });
+
+    ["dragleave", "drop"].forEach(name => {
+        dropZone.addEventListener(name, event => {
+            event.preventDefault();
+            event.stopPropagation();
+            dropZone.classList.remove("dragover");
+        });
+    });
+
+    dropZone.addEventListener("drop", event => {
+        const file = event.dataTransfer.files[0];
+        if (!file) return;
+        setInputFile(file);
+        loadSelectedFile(file);
+    });
+
+    function setupCanvas() {
+        const scale = Math.min(1, MAX_PREVIEW_SIZE / Math.max(originalWidth, originalHeight));
+        cornerCanvas.width = Math.max(1, Math.round(originalWidth * scale));
+        cornerCanvas.height = Math.max(1, Math.round(originalHeight * scale));
+    }
+
+    function initializeCorners() {
+        const w = cornerCanvas.width;
+        const h = cornerCanvas.height;
+        const mx = w * 0.06;
+        const my = h * 0.06;
+        cornerPoints = [
+            [mx, my],
+            [w - 1 - mx, my],
+            [w - 1 - mx, h - 1 - my],
+            [mx, h - 1 - my],
+        ];
+        setCropMode("auto");
+    }
+
+    function drawCorners() {
+        if (!originalImage) return;
+        const w = cornerCanvas.width;
+        const h = cornerCanvas.height;
+        cornerCtx.clearRect(0, 0, w, h);
+        cornerCtx.drawImage(originalImage, 0, 0, w, h);
+        if (cornerPoints.length !== 4) return;
+
+        const isManual = cropModeInput.value === "manual";
+        cornerCtx.save();
+        cornerCtx.beginPath();
+        cornerPoints.forEach((pt, idx) => {
+            if (idx === 0) cornerCtx.moveTo(pt[0], pt[1]);
+            else cornerCtx.lineTo(pt[0], pt[1]);
+        });
+        cornerCtx.closePath();
+
+        if (!isManual) cornerCtx.setLineDash([8, 6]);
+        cornerCtx.fillStyle = isManual ? "rgba(79, 70, 229, 0.18)" : "rgba(14, 165, 233, 0.08)";
+        cornerCtx.fill();
+        cornerCtx.strokeStyle = isManual ? "#6366f1" : "#38bdf8";
+        cornerCtx.lineWidth = Math.max(2.5, w / 360);
+        cornerCtx.stroke();
+        cornerCtx.restore();
+
+        const radius = Math.max(11, Math.min(20, w / 38));
+        cornerPoints.forEach((pt, idx) => {
+            cornerCtx.beginPath();
+            cornerCtx.arc(pt[0], pt[1], radius, 0, Math.PI * 2);
+            cornerCtx.fillStyle = idx === draggingPoint ? "#4f46e5" : "#ffffff";
+            cornerCtx.fill();
+            cornerCtx.strokeStyle = isManual ? "#4f46e5" : "#0284c7";
+            cornerCtx.lineWidth = Math.max(2.5, w / 380);
+            cornerCtx.stroke();
+
+            cornerCtx.fillStyle = idx === draggingPoint ? "#ffffff" : "#1e293b";
+            cornerCtx.font = `700 ${Math.max(11, Math.min(16, w / 50))}px "Plus Jakarta Sans", Arial`;
+            cornerCtx.textAlign = "center";
+            cornerCtx.textBaseline = "middle";
+            cornerCtx.fillText(String(idx + 1), pt[0], pt[1]);
+        });
+
+        if (isManual) updateOriginalCorners();
+    }
+
+    function drawZoomLoupe(cx, cy) {
+        if (!originalImage) return;
+        const size = zoomLoupe.width;
+        const zoom = 2.5;
+        const srcX = (cx / cornerCanvas.width) * originalWidth;
+        const srcY = (cy / cornerCanvas.height) * originalHeight;
+        const sampleHalf = (size / zoom) * (originalWidth / cornerCanvas.width) * 0.5;
+
+        loupeCtx.clearRect(0, 0, size, size);
+        loupeCtx.fillStyle = "#0f172a";
+        loupeCtx.fillRect(0, 0, size, size);
+        loupeCtx.drawImage(
+            originalImage,
+            srcX - sampleHalf,
+            srcY - sampleHalf,
+            sampleHalf * 2,
+            sampleHalf * 2,
+            0,
+            0,
+            size,
+            size
+        );
+
+        loupeCtx.strokeStyle = "rgba(99, 102, 241, 0.9)";
+        loupeCtx.lineWidth = 1.5;
+        loupeCtx.beginPath();
+        loupeCtx.moveTo(size / 2, 0);
+        loupeCtx.lineTo(size / 2, size);
+        loupeCtx.moveTo(0, size / 2);
+        loupeCtx.lineTo(size, size / 2);
+        loupeCtx.stroke();
+    }
+
+    function updateOriginalCorners() {
+        if (cornerPoints.length !== 4 || !originalWidth || !originalHeight) return;
+        const sx = originalWidth / cornerCanvas.width;
+        const sy = originalHeight / cornerCanvas.height;
+        cornersInput.value = JSON.stringify(
+            cornerPoints.map(p => [Math.round(p[0] * sx), Math.round(p[1] * sy)])
+        );
+    }
+
+    function getCanvasPoint(event) {
+        const rect = cornerCanvas.getBoundingClientRect();
+        return [
+            ((event.clientX - rect.left) * cornerCanvas.width) / rect.width,
+            ((event.clientY - rect.top) * cornerCanvas.height) / rect.height,
+        ];
+    }
+
+    cornerCanvas.addEventListener("pointerdown", event => {
+        if (!originalImage || cornerPoints.length !== 4) return;
+        event.preventDefault();
+        const [x, y] = getCanvasPoint(event);
+        const hitRadius = Math.max(28, cornerCanvas.width / 18);
+        let nearest = -1;
+        let nearestDistance = Infinity;
+        cornerPoints.forEach((pt, idx) => {
+            const dist = Math.hypot(pt[0] - x, pt[1] - y);
+            if (dist < nearestDistance) {
+                nearestDistance = dist;
+                nearest = idx;
+            }
+        });
+        if (nearest >= 0 && nearestDistance <= hitRadius) {
+            draggingPoint = nearest;
+            setCropMode("manual");
+            zoomLoupe.classList.remove("d-none");
+            drawZoomLoupe(cornerPoints[nearest][0], cornerPoints[nearest][1]);
+            cornerCanvas.setPointerCapture(event.pointerId);
+        }
+    });
+
+    cornerCanvas.addEventListener("pointermove", event => {
+        if (draggingPoint < 0 || !originalImage) return;
+        event.preventDefault();
+        const [x, y] = getCanvasPoint(event);
+        const cx = Math.max(0, Math.min(cornerCanvas.width - 1, x));
+        const cy = Math.max(0, Math.min(cornerCanvas.height - 1, y));
+        cornerPoints[draggingPoint] = [cx, cy];
+        drawCorners();
+        drawZoomLoupe(cx, cy);
+    });
+
+    function stopDragging(event) {
+        if (draggingPoint >= 0) {
+            draggingPoint = -1;
+            zoomLoupe.classList.add("d-none");
+            drawCorners();
+        }
+        if (event && cornerCanvas.hasPointerCapture(event.pointerId)) {
+            cornerCanvas.releasePointerCapture(event.pointerId);
+        }
+    }
+
+    cornerCanvas.addEventListener("pointerup", stopDragging);
+    cornerCanvas.addEventListener("pointercancel", stopDragging);
+    cornerCanvas.addEventListener("lostpointercapture", () => {
+        draggingPoint = -1;
+        zoomLoupe.classList.add("d-none");
+    });
+
+    resetCorners.addEventListener("click", () => {
+        if (!originalImage) return;
+        initializeCorners();
+    });
+
+    autoCorners.addEventListener("click", () => setCropMode("auto"));
+    manualCornersBtn.addEventListener("click", () => setCropMode("manual"));
+
+    const filterButtons = document.querySelectorAll(".filter-option");
+    function updateMethod(method) {
+        const valid = ["color", "grayscale", "bw", "enhance"];
+        if (!valid.includes(method)) method = "bw";
+        methodInput.value = method;
+        filterButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.method === method));
+    }
+    filterButtons.forEach(btn => btn.addEventListener("click", () => updateMethod(btn.dataset.method)));
+    updateMethod(methodInput.value || "bw");
+
+    async function startCamera() {
+        hideError();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            showError("Browser tidak mendukung kamera atau halaman bukan localhost/HTTPS.");
+            return;
+        }
+        stopCameraStream();
+        try {
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: cameraFacingMode,
+                    width: { ideal: 1920 },
+                    height: { ideal: 1080 },
+                },
+                audio: false,
+            });
+            cameraVideo.srcObject = cameraStream;
+            dropZone.classList.add("d-none");
+            cornerEditor.classList.add("d-none");
+            cameraPanel.classList.remove("d-none");
+            await cameraVideo.play();
+        } catch (err) {
+            showError("Kamera tidak dapat dibuka. Periksa izin kamera pada browser.");
+        }
+    }
+
+    function stopCameraStream() {
+        if (cameraStream) {
+            cameraStream.getTracks().forEach(track => track.stop());
+            cameraStream = null;
+        }
+        cameraVideo.srcObject = null;
+        cameraPanel.classList.add("d-none");
+        if (!originalImage) {
+            dropZone.classList.remove("d-none");
+        }
+    }
+
+    openCamera.addEventListener("click", startCamera);
+    stopCamera.addEventListener("click", () => {
+        stopCameraStream();
+        if (originalImage) cornerEditor.classList.remove("d-none");
+    });
+
+    switchCamera.addEventListener("click", async () => {
+        cameraFacingMode = cameraFacingMode === "environment" ? "user" : "environment";
+        await startCamera();
+    });
+
+    capturePhoto.addEventListener("click", () => {
+        if (!cameraStream || !cameraVideo.videoWidth) {
+            showError("Kamera belum siap.");
+            return;
+        }
+        captureCanvas.width = cameraVideo.videoWidth;
+        captureCanvas.height = cameraVideo.videoHeight;
+        captureCanvas.getContext("2d").drawImage(
+            cameraVideo, 0, 0, captureCanvas.width, captureCanvas.height
+        );
+        captureCanvas.toBlob(blob => {
+            if (!blob) {
+                showError("Gagal mengambil foto.");
+                return;
+            }
+            const file = new File([blob], `scandok-${Date.now()}.jpg`, { type: "image/jpeg" });
+            setInputFile(file);
+            loadSelectedFile(file);
+        }, "image/jpeg", 0.95);
+    });
+
+    form.addEventListener("submit", event => {
+        hideError();
+        if (!input.files.length) {
+            event.preventDefault();
+            showError("Silakan pilih foto atau ambil foto melalui kamera terlebih dahulu.");
+            return;
+        }
+        if (!validateFile(input.files[0])) {
+            event.preventDefault();
+            return;
+        }
+        if (originalImage && cropModeInput.value === "manual") {
+            updateOriginalCorners();
+        }
+
+        processButton.disabled = true;
+        processButton.innerHTML = '<span class="spinner-border spinner-border-sm"></span>Memproses dokumen...';
+    });
+
+    const resultPanel = document.getElementById("resultPanel");
+    if (resultPanel) {
+        setTimeout(() => resultPanel.scrollIntoView({ behavior: "smooth", block: "start" }), 250);
+
+        const compareBox = document.getElementById("compareBox");
+        const compareAfterLayer = document.getElementById("compareAfterLayer");
+        const compareDivider = document.getElementById("compareDivider");
+        const compareHandle = document.getElementById("compareHandle");
+        const sideBySideBox = document.getElementById("sideBySideBox");
+        const viewSliderBtn = document.getElementById("viewSliderBtn");
+        const viewSideBtn = document.getElementById("viewSideBtn");
+
+        let sliding = false;
+        function setSplit(clientX) {
+            const rect = compareBox.getBoundingClientRect();
+            const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+            compareAfterLayer.style.clipPath = `inset(0 0 0 ${pct}%)`;
+            compareDivider.style.left = `${pct}%`;
+        }
+
+        compareHandle.addEventListener("pointerdown", e => {
+            e.preventDefault();
+            sliding = true;
+            compareHandle.setPointerCapture(e.pointerId);
+        });
+        compareBox.addEventListener("pointermove", e => {
+            if (sliding) setSplit(e.clientX);
+        });
+        compareBox.addEventListener("pointerdown", e => {
+            if (e.target !== compareHandle) setSplit(e.clientX);
+        });
+        window.addEventListener("pointerup", () => { sliding = false; });
+
+        viewSliderBtn.addEventListener("click", () => {
+            viewSliderBtn.classList.add("active");
+            viewSideBtn.classList.remove("active");
+            compareBox.classList.remove("d-none");
+            sideBySideBox.classList.add("d-none");
+        });
+
+        viewSideBtn.addEventListener("click", () => {
+            viewSideBtn.classList.add("active");
+            viewSliderBtn.classList.remove("active");
+            compareBox.classList.add("d-none");
+            sideBySideBox.classList.remove("d-none");
+        });
+    }
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll(".zoomable-img").forEach(img => {
+        img.addEventListener("click", () => {
+            lightboxImg.src = img.src;
+            lightbox.classList.remove("d-none");
+        });
+    });
+
+    lightboxClose.addEventListener("click", () => lightbox.classList.add("d-none"));
+    lightbox.addEventListener("click", e => {
+        if (e.target === lightbox) lightbox.classList.add("d-none");
+    });
+
+    window.addEventListener("beforeunload", () => {
+        stopCameraStream();
+        if (imageObjectUrl) URL.revokeObjectURL(imageObjectUrl);
+    });
+});
+</script>
+</body>
+</html>
